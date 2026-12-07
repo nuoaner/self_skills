@@ -16,7 +16,7 @@ Core = 优先维护、有完整可安装结构的候选能力；尚无真实 A/B
 | 用现有照片制作视觉叙事 | [visual-story-image-director](visual-story-image-director/SKILL.md) | 原照片、要保留的主体与用途 | 源场景分析、视觉方向、可执行编辑/生成 brief、质量复核 | 没有源图、只要求解释图像工具 API |
 | 根据文章内容安排封面与配图 | [wechat-article-image-planner](wechat-article-image-planner/SKILL.md) | 定稿/接近定稿的公众号文章 | 封面与文中图片清单、插入位置、不同图片的提示词 | 文章还没写，只要帮忙构思选题 |
 
-## 还在验证：Lab（13 项）
+## 还在验证：Lab（14 项）
 
 > Lab 不代表“差”，而是**独立价值、触发范围或可安装性还没有得到充分验证**。有些仍是草案，仅用于查阅；有些保留兼容调用名称。谨慎使用。
 
@@ -37,6 +37,7 @@ Core = 优先维护、有完整可安装结构的候选能力；尚无真实 A/B
 | [ai-poster-art-director](ai-poster-art-director/SKILL.md) | 活动、宣传海报的内容层级与视觉方向 | 信息优先级、排版与留字区域 | 实验与打样 |
 | [product-visual-designer](product-visual-designer/SKILL.md) | 产品主图、落地页视觉表达 | 突出产品价值和传播目标 | 需要验证商业场景增益 |
 | [pixel-gif-sticker-pack](pixel-gif-sticker-pack/SKILL.md) | 制作透明聊天动图贴纸 | 从预备姿势帧导出 GIF、ZIP 和 MP4 | 合成样例已验证，真实角色与平台验收待测 |
+| [clip-assembly-preflight](clip-assembly-preflight/SKILL.md) | 拼接录屏、示范和日常视频 | 先探测音视频参数，再选拼接方式并检查成片 | 已用合成素材检查预检分支 |
 
 ### 图像方法与质量
 

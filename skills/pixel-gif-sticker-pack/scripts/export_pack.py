@@ -143,10 +143,14 @@ def preview(gifs, dest):
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('manifest',type=Path);ap.add_argument('--out',type=Path,required=True)
+    ap.add_argument('manifest',type=Path);ap.add_argument('--out',type=Path)
+    ap.add_argument('--check-only',action='store_true',help='Validate input and render frames in memory, without writing outputs')
     ap.add_argument('--font',type=Path,required=True,help='Font file covering the captions')
     args=ap.parse_args()
-    require(not args.out.exists(),'Output exists; use a fresh directory')
+    if args.check_only == (args.out is not None):
+        ap.error('choose exactly one of --check-only or --out')
+    if args.out is not None:
+        require(not args.out.exists(),'Output exists; use a fresh directory')
     manifest=args.manifest.resolve()
     doc=json.loads(manifest.read_text(encoding='utf-8'))
     require(doc['version']==2,'Expected manifest version 2')
@@ -155,6 +159,16 @@ def main():
     require(len(set(ids))==len(ids) and all(re.fullmatch(r'[a-z0-9][a-z0-9_-]{0,45}',x) for x in ids),'Use unique safe sticker IDs')
     require(len(set(captions))==len(captions) and all(c and '\n' not in c and '\r' not in c for c in captions),'Use unique, nonempty one-line captions')
     font=ImageFont.truetype(str(args.font),28)
+    if args.check_only:
+        for item in entries:
+            try:
+                _, durations=compose(manifest.parent,item,font)
+            except (KeyError,TypeError,ValueError,OSError) as e:
+                raise ValueError(f"{item['id']}: {e}") from e
+            print(f"{item['id']}: {item['mode']}, {sum(durations)} ms")
+        print(f"Input preflight passed for {len(entries)} stickers; GIF/MP4 not exported or tested.")
+        return
+    require(all(shutil.which(tool) for tool in ('ffmpeg','ffprobe')), 'FFmpeg and ffprobe are required')
     args.out.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.sticker-',dir=args.out.parent) as staging:
         build=Path(staging)/'build';build.mkdir()

@@ -42,3 +42,12 @@ Paths are relative to the manifest directory. Inputs must already be transparent
 - GIF supports binary transparency. During export, alpha below 128 becomes transparent; inspect fine hair and semi-transparent effects after decoding. Use brief captions and verify actual glyphs in the preview. Named glyphs are not guaranteed merely because the font loads.
 - Export requires a fresh output directory. It writes individual GIFs, `stickers.zip`, `preview.mp4`, and `qa.json`. The ZIP contains only the GIFs. `qa.json` is an internal machine check, not visual sign-off.
 - This is a v2 format. Do not pass a v1 manifest unchanged: map each old still/cell to an `accent` entry and preserve its caption. The upgraded package is independently usable; the prior skill remains a fallback for an old preset or manifest.
+
+## Read-only and offline checks
+
+```bash
+python scripts/export_pack.py manifest.json --font path/to/font.ttc --check-only
+python scripts/selfcheck.py --font path/to/font.ttc
+```
+
+Preflight checks sources and composes in memory; it does not write a pack or verify rendered GIF/MP4. The self-check instead uses temporary synthetic inputs and confirms two export modes, archive integrity, preview duration, and rejection of a clipped drawing. It does not validate actual character art, fonts for arbitrary captions, or platform playback.
