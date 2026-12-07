@@ -127,6 +127,13 @@
       "agent_evidence": "not_measured"
     },
     {
+      "name": "pixel-gif-sticker-pack",
+      "tier": "lab",
+      "action": "strengthen",
+      "rationale": "Transparent sticker export and QA are repeatable; real-character and chat-platform acceptance are not yet verified.",
+      "agent_evidence": "not_measured"
+    },
+    {
       "name": "image-generation-collection",
       "tier": "reference",
       "action": "index_only",

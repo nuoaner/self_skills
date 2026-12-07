@@ -3,7 +3,7 @@
 Generated from `skills/catalog.json`. Edit the catalog, not this file.
 
 - Core: **5** (priority-maintained candidates, not benchmark-certified)
-- Lab: **12** (opt-in evaluation, including compatibility candidates)
+- Lab: **13** (opt-in evaluation, including compatibility candidates)
 - Reference: **1** (not installable as skills)
 
 | Tier | Skill | Decision | Evidence | Reason |
@@ -23,6 +23,7 @@ Generated from `skills/catalog.json`. Edit the catalog, not this file.
 | lab | [creative-reference-analyzer](creative-reference-analyzer/SKILL.md) | merge_candidate | not_measured | A reference analysis step already occurs in the visual-story workflow. |
 | lab | [image-prompt-engineer](image-prompt-engineer/SKILL.md) | retire_candidate | not_measured | Mostly generic prompt structuring with no demonstrated independent value. |
 | lab | [market-commercialization-strategist](market-commercialization-strategist/SKILL.md) | strengthen | not_measured | Useful evidence discipline, yet scope is wide and independent uplift untested. |
+| lab | [pixel-gif-sticker-pack](pixel-gif-sticker-pack/SKILL.md) | strengthen | not_measured | Transparent sticker export and QA are repeatable; real-character and chat-platform acceptance are not yet verified. |
 | lab | [product-visual-designer](product-visual-designer/SKILL.md) | strengthen | not_measured | Product evidence and visual conversion merit specialized user-task tests. |
 | lab | [project-structure-review](project-structure-review/SKILL.md) | merge_candidate | not_measured | Overlaps architecture and delivery review; maintain compatible invocation during transition. |
 | reference | [image-generation-collection](image-generation-collection/SKILL.md) | index_only | not_measured | A curated external repository index, not a runnable skill. |

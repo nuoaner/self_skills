@@ -83,7 +83,7 @@
 
 ## 还有哪些能力？
 
-除 Core 外，仓库还保留 **12 个 Lab 条目**，用于研究、对照和合并验证，其中有些只是初步方法草案，**不建议直接批量安装**。
+除 Core 外，仓库还保留 **13 个 Lab 条目**，用于研究、对照和合并验证，其中有些只是初步方法草案，**不建议直接批量安装**。
 
 | 方向 | 可以探索的能力 |
 |---|---|
@@ -92,7 +92,7 @@
 | **视觉分析与通用工具** | [参考图分析](skills/creative-reference-analyzer/SKILL.md)、[图片质量评审](skills/ai-image-quality-reviewer/SKILL.md)、[生图提示词](skills/image-prompt-engineer/SKILL.md) |
 | **业务与客户交付** | [商业化分析](skills/market-commercialization-strategist/SKILL.md)、[客户技术报告](skills/client-technical-reporting/SKILL.md) |
 
-另有 [AI 生图外部资源索引](skills/image-generation-collection/SKILL.md)，只供阅读，不是独立可安装 Skill。**[查看 18 项完整的用途、交付内容和成熟度说明 →](skills/CHOOSING.md)**
+另有 [AI 生图外部资源索引](skills/image-generation-collection/SKILL.md)，只供阅读，不是独立可安装 Skill。**[查看 19 项完整的用途、交付内容和成熟度说明 →](skills/CHOOSING.md)**
 
 ## 质量如何证明？
 
