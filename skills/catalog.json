@@ -127,6 +127,20 @@
       "agent_evidence": "not_measured"
     },
     {
+      "name": "pixel-gif-sticker-pack",
+      "tier": "lab",
+      "action": "strengthen",
+      "rationale": "Transparent sticker export and QA are repeatable; real-character and chat-platform acceptance are not yet verified.",
+      "agent_evidence": "not_measured"
+    },
+    {
+      "name": "clip-assembly-preflight",
+      "tier": "lab",
+      "action": "strengthen",
+      "rationale": "Read-only video probe and explicit assembly checks for course recordings and vlogs; no claim of creative editing.",
+      "agent_evidence": "not_measured"
+    },
+    {
       "name": "discover-course-ppt",
       "tier": "lab",
       "action": "strengthen",

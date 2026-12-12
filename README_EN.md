@@ -76,7 +76,7 @@ State exactly where each image belongs, why it is needed, and a distinct image p
 
 ## More to explore
 
-The repository also holds **14 Lab entries** for experimentation, overlap reviews and possible consolidation. Some are not install-ready.
+The repository also holds **16 Lab entries** for experimentation, overlap reviews and possible consolidation. Some are not install-ready.
 
 | Area | Experiments |
 |---|---|
@@ -96,7 +96,7 @@ We distinguish reliable packaging and checks from **actual agent improvement**.
 | **Engineering and safety** | Previous baseline passed structural, Python regression and read-only Windows checks; consult CI for the latest run | [GitHub Actions](https://github.com/nuoaner/self_skills/actions/workflows/skill-integrity.yml) and [test code](tests/) |
 | **Cases** | **35 labeled** English/Chinese positive, negative and representative cases; not agent performance results | [Case registry](evals/cases.jsonl) and [method](evals/README.md) |
 | **Real A/B/C agent outcomes** | **Not measured yet**. We do not publish invented accuracy, time or token improvements | [Evaluation limitations](evals/README.md) |
-| **Portfolio** | 5 Core candidates / 14 Labs / 1 Reference; names remain compatible while evaluating consolidation | [Catalog](skills/catalog.json), [governance](docs/portfolio-policy.md) |
+| **Portfolio** | 5 Core candidates / 16 Labs / 1 Reference; names remain compatible while evaluating consolidation | [Catalog](skills/catalog.json), [governance](docs/portfolio-policy.md) |
 
 Core means **priority-maintained and structurally installable**, not independently certified or empirically superior.
 
@@ -131,6 +131,9 @@ python scripts/audit_skills.py
 python scripts/eval_cases.py validate
 python -m unittest discover -s tests -v
 ```
+
+Check one package with `python scripts/audit_skills.py --skill pixel-gif-sticker-pack`. This does not check the full catalog or execute the package scripts.
+
 
 Passing structural checks does not establish Agent benefit. See the [phase-two opt-in A/B/C pilot](evals/PILOT.md).
 
