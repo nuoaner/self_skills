@@ -15,6 +15,41 @@ from scripts import pilot_codex_eval
 
 
 class PilotRunnerTests(unittest.TestCase):
+    def test_git_archive_extracts_pinned_skill_but_not_neighbor(self):
+        import subprocess
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            root.mkdir()
+
+            def git(*args):
+                subprocess.run(
+                    ["git", *args], cwd=root, check=True, capture_output=True,
+                )
+
+            git("init", "-q")
+            for name, text in (
+                ("demo/SKILL.md", "baseline"),
+                ("demo/references/steps.md", "steps"),
+                ("other/SKILL.md", "not selected"),
+            ):
+                source = root / "skills" / name
+                source.parent.mkdir(parents=True, exist_ok=True)
+                source.write_text(text, encoding="utf-8")
+            git("add", "skills")
+            git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.com",
+                "commit", "-qm", "baseline")
+            dst = Path(tmp) / "output"
+            with patch.object(pilot_codex_eval, "ROOT", root):
+                pilot_codex_eval.skill_from_git("HEAD", "demo", dst)
+
+            self.assertEqual((dst / "SKILL.md").read_text(encoding="utf-8"), "baseline")
+            self.assertEqual((dst / "references/steps.md").read_text(encoding="utf-8"), "steps")
+            self.assertEqual(
+                {path.relative_to(dst).as_posix() for path in dst.rglob("*") if path.is_file()},
+                {"SKILL.md", "references/steps.md"},
+            )
+
     def test_plan_has_three_arms_without_running_a_model(self):
         case = pilot_codex_eval.find_case("project-prompt-polisher-05")
         plan = pilot_codex_eval.preview(case, "model-for-test", 2)
