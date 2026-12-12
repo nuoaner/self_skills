@@ -1,6 +1,6 @@
 ---
 name: ai-coding-discipline
-description: Use when implementing, modifying, refactoring, or debugging code and the main goal is disciplined execution with reuse of existing structure, clear boundaries, incremental verification, error handling, and maintainability.
+description: Use for hands-on code changes that cross module boundaries or carry meaningful regression risk and need an execution checklist. Skip routine local fixes, read-only reviews, and prompt rewriting.
 ---
 
 # AI Coding Discipline

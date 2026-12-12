@@ -59,7 +59,13 @@ def skill_from_git(ref: str, skill: str, dest: Path) -> None:
     with tarfile.open(fileobj=io.BytesIO(archive.stdout), mode="r:") as tf:
         for item in tf.getmembers():
             path = PurePosixPath(item.name)
-            if path.is_absolute() or ".." in path.parts or path.parts[:2] != ("skills", skill):
+            if path.is_absolute() or ".." in path.parts:
+                raise RuntimeError("Unsafe archive path")
+            # git archive includes the directory above the selected path.
+            # Skip only that directory entry; never extract it as input.
+            if path.parts == ("skills",) and item.isdir():
+                continue
+            if path.parts[:2] != ("skills", skill):
                 raise RuntimeError("Unsafe archive path")
             if not (item.isfile() or item.isdir()):
                 raise RuntimeError("Refusing archive links or special files")

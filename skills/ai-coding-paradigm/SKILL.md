@@ -1,6 +1,6 @@
 ---
 name: ai-coding-paradigm
-description: Use when reviewing engineering maturity, architecture boundaries, module design, testing strategy, observability, security posture, delivery readiness, implementation tradeoffs, or technical risk in an existing project, feature, module, API, or system design.
+description: Use for a read-only, evidence-backed audit of an existing system’s architecture, testing, reliability, observability, or delivery risk. Do not use for direct implementation, a proposed system design, or task prompt rewriting.
 ---
 
 # AI Coding Paradigm
